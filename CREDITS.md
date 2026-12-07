@@ -23,5 +23,5 @@
 
 - `https://api.github.com/users/2511367897-cpu`：公开仓库数、加入时间
 - `https://api.github.com/users/2511367897-cpu/repos`：Star 合计、最近推送时间、原创与 fork 仓库数
-- `https://api.github.com/repos/2511367897-cpu/<repo>/languages`：语言占比（按字节，仅统计非 fork 仓库）
+- `https://api.github.com/repos/2511367897-cpu/<repo>/languages`：语言占比（按字节，仅统计非 fork 仓库，且不含本站仓库 2511367897-cpu.github.io）
 - `https://github.com/users/2511367897-cpu/contributions`：公开贡献日历

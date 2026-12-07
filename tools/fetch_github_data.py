@@ -45,7 +45,10 @@ def main() -> None:
     forks = [r for r in repos if r["fork"]]
 
     lang_bytes: Counter[str] = Counter()
+    site_repo = f"{LOGIN}.github.io".lower()
     for r in own:
+        if r["name"].lower() == site_repo:
+            continue  # the portfolio site itself would skew "languages I write projects in"
         langs = json.loads(get(f"https://api.github.com/repos/{LOGIN}/{r['name']}/languages"))
         lang_bytes.update(langs)
     total_bytes = sum(lang_bytes.values())
@@ -87,7 +90,7 @@ def main() -> None:
         "stars": sum(r["stargazers_count"] for r in own),
         "last_push": pushed,
         "languages": languages,
-        "language_note": "按字节统计，来自各非 fork 公开仓库默认分支的 /languages 接口",
+        "language_note": "按字节统计，来自各非 fork 公开仓库（不含本站仓库）默认分支的 /languages 接口",
         "contributions_last_year": contrib_total,
         "contribution_days": days,
         "repos": [

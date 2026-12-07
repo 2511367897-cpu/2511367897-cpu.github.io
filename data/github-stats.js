@@ -1,15 +1,15 @@
 window.GITHUB_SNAPSHOT = {
   "login": "2511367897-cpu",
   "snapshot_date": "2026-12-07",
-  "snapshot_at": "2026-12-07T22:34:23+08:00",
+  "snapshot_at": "2026-12-07T22:49:52+08:00",
   "name": "Ning Li",
   "created_at": "2026-01-18T05:29:46Z",
-  "public_repos": 5,
-  "own_repos": 4,
+  "public_repos": 6,
+  "own_repos": 5,
   "fork_repos": 1,
   "followers": 1,
   "stars": 0,
-  "last_push": "2026-12-07T14:30:46Z",
+  "last_push": "2026-12-07T14:47:28Z",
   "languages": [
     {
       "name": "Python",
@@ -42,8 +42,8 @@ window.GITHUB_SNAPSHOT = {
       "percent": 0.1
     }
   ],
-  "language_note": "按字节统计，来自各非 fork 公开仓库默认分支的 /languages 接口",
-  "contributions_last_year": 79,
+  "language_note": "按字节统计，来自各非 fork 公开仓库（不含本站仓库）默认分支的 /languages 接口",
+  "contributions_last_year": 82,
   "contribution_days": [
     {
       "date": "2025-12-07",
@@ -1872,11 +1872,20 @@ window.GITHUB_SNAPSHOT = {
     },
     {
       "date": "2026-12-07",
-      "count": 1,
-      "level": 1
+      "count": 4,
+      "level": 3
     }
   ],
   "repos": [
+    {
+      "name": "2511367897-cpu.github.io",
+      "description": "Ning Li 的个人网站：GitHub 数据、技能与作品（EvalPilot、CSV Quality Inspector）",
+      "language": "HTML",
+      "stars": 0,
+      "fork": false,
+      "pushed_at": "2026-12-07T14:47:28Z",
+      "url": "https://github.com/2511367897-cpu/2511367897-cpu.github.io"
+    },
     {
       "name": "evalpilot-deepseek-evaluation",
       "description": "规则引擎与 DeepSeek 双层大模型回答评测平台",
