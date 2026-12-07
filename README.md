@@ -26,7 +26,7 @@ python3 tools/build_sprite.py                       # 增删图标后再执行
 
 页面上的“从 GitHub 实时刷新”按钮只有点击后才会请求 `api.github.com`，并且只更新仓库数、Star 和最近推送三项；请求失败时会保留静态快照，不会出现空白。
 
-## 发布前注意
+## 发布说明
 
-- 页面里 EvalPilot 的 `python -m app.offline_demo` 来自 PR #2。合并到 main 之前，访客需要先 `git checkout offline-demo`，页面上已经写明；合并后可以删掉那条提示。
-- 想公开发布时，把整个目录上传到 GitHub Pages 或其他静态托管即可。
+- 页面里 EvalPilot 的 `python -m app.offline_demo` 已随 PR #2 合并进 main（合并提交 `2ccb943`），clone 后直接在 main 上运行即可。
+- 网站发布在 https://2511367897-cpu.github.io （仓库 2511367897-cpu/2511367897-cpu.github.io，`main` 根目录，附 `.nojekyll`）。
