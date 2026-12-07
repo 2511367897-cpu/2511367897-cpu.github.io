@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ning Li · Python 后端与大模型应用</title>
+<meta name="description" content="Ning Li 的个人网站：GitHub 公开数据、技能与作品 —— EvalPilot 大模型回答评测原型、CSV Quality Inspector 数据质量检查工具。">
+<meta name="theme-color" content="#f8fafc">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<!-- SPRITE:START -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-folder-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="2" /> <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> <path d="M14 13h3" /> <path d="M7 13h3" /></symbol>
+<symbol id="i-git-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol>
+<symbol id="i-git-pull-request" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <line x1="6" x2="6" y1="9" y2="21" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol>
+<symbol id="si-deepseek" viewBox="0 0 24 24" fill="currentColor"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/></symbol>
+<symbol id="si-docker" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></symbol>
+<symbol id="si-fastapi" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol>
+<symbol id="si-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="si-githubactions" viewBox="0 0 24 24" fill="currentColor"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol>
+<symbol id="si-html5" viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></symbol>
+<symbol id="si-pydantic" viewBox="0 0 24 24" fill="currentColor"><path d="m23.826 17.316-4.23-5.866-6.847-9.496c-.348-.48-1.151-.48-1.497 0l-6.845 9.494-4.233 5.868a.925.925 0 0 0 .46 1.417l11.078 3.626h.002a.92.92 0 0 0 .572 0h.002l11.077-3.626c.28-.092.5-.31.59-.592a.916.916 0 0 0-.13-.825h.002ZM12.001 4.07l4.44 6.158-4.152-1.36c-.032-.01-.066-.008-.098-.016a.8.8 0 0 0-.096-.016c-.032-.004-.062-.016-.094-.016s-.062.012-.094.016a.74.74 0 0 0-.096.016c-.032.006-.066.006-.096.016L7.59 10.221l-.026.008 4.44-6.158h-.002Zm-6.273 8.7 4.834-1.583.516-.168v9.19L2.41 17.372l3.317-4.6Zm7.197 7.437V11.02l5.35 1.752 3.316 4.598-8.666 2.838Z"/></symbol>
+<symbol id="si-pytest" viewBox="0 0 24 24" fill="currentColor"><path d="M2.6152 0v.8867h3.8399V0zm5.0215 0v.8867h3.8418V0zm4.957 0v.8867h3.8418V0zm4.9356 0v.8867h3.8418V0zM2.4473 1.8945a.935.935 0 0 0-.9356.9356c0 .517.4185.9375.9356.9375h19.1054c.5171 0 .9356-.4204.9356-.9375a.935.935 0 0 0-.9356-.9356zm.168 2.8477V24H6.455V4.7422zm5.0214 0V20.543h3.8418V4.7422zm4.957 0V15.291h3.8497V4.7422zm4.9356 0v6.4941h3.8418V4.7422z"/></symbol>
+<symbol id="si-python" viewBox="0 0 24 24" fill="currentColor"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+</svg>
+<!-- SPRITE:END -->
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="回到顶部"><span class="mono-badge">NL</span><span>Ning Li</span></a>
+    <nav aria-label="页面导航">
+      <a href="#stats">数据</a>
+      <a href="#skills">技能</a>
+      <a href="#work">作品</a>
+      <a class="nav-gh" href="https://github.com/2511367897-cpu" rel="noopener" aria-label="GitHub 主页"><svg class="ic"><use href="#si-github"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text reveal">
+      <p class="kicker"><span class="dot"></span>Python 后端 · 大模型应用</p>
+      <h1>你好，我是 <span class="accent">Ning Li</span></h1>
+      <p class="lead">河南工学院人工智能专业本科生，方向是 Python 后端和大模型应用。我喜欢把想法做成能跑、能测、结果说得清的小工具。</p>
+      <ul class="hero-tags" aria-label="基本信息">
+        <li><svg class="ic"><use href="#i-graduation-cap"/></svg>河南工学院 · 人工智能</li>
+        <li><svg class="ic"><use href="#i-code"/></svg>Python / FastAPI</li>
+        <li><svg class="ic"><use href="#i-brain"/></svg>LLM 评测与应用</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="#work"><svg class="ic"><use href="#i-layers"/></svg>看作品</a>
+        <a class="btn" href="https://github.com/2511367897-cpu" rel="noopener"><svg class="ic"><use href="#si-github"/></svg>github.com/2511367897-cpu</a>
+      </div>
+    </div>
+
+    <aside class="hero-card reveal" aria-label="主项目速览">
+      <div class="hc-head">
+        <span class="pill pill-blue">主项目</span>
+        <span class="hc-file">offline_demo · 规则评分</span>
+      </div>
+      <h2 class="hc-title">EvalPilot</h2>
+      <p class="hc-sub">规则引擎 + DeepSeek 双层回答评测</p>
+      <ul class="score-list">
+        <li><span class="sid">prime_001</span><span class="bar"><i style="width:100%"></i></span><b>10</b><span class="lv pass">pass</span></li>
+        <li><span class="sid">prime_002</span><span class="bar"><i style="width:0%"></i></span><b>0</b><span class="lv fail">fail</span></li>
+        <li><span class="sid">prime_003</span><span class="bar"><i style="width:100%"></i></span><b>10</b><span class="lv pass">pass</span></li>
+      </ul>
+      <p class="hc-foot"><svg class="ic"><use href="#i-scale"/></svg>与人工标注一致 <b>2/3</b> · 未调用 DeepSeek</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ Stats ============ -->
+<section class="section" id="stats">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">个人数据</p>
+      <h2>GitHub 公开数据</h2>
+      <p class="sec-desc">全部来自 GitHub 公开 API 与公开贡献日历，按原样展示，<span id="snapshot-label">数据截至 2026-12-07</span>。</p>
+    </div>
+
+    <div class="stat-grid reveal">
+      <div class="stat">
+        <svg class="ic stat-ic"><use href="#i-folder-git"/></svg>
+        <span class="stat-num" data-k="public_repos">5</span>
+        <span class="stat-label">公开仓库</span>
+        <span class="stat-note" data-k="repo_split">原创 4 · fork 1</span>
+      </div>
+      <div class="stat">
+        <svg class="ic stat-ic"><use href="#i-activity"/></svg>
+        <span class="stat-num" data-k="contributions_last_year">79</span>
+        <span class="stat-label">过去一年贡献</span>
+        <span class="stat-note">GitHub 贡献日历</span>
+      </div>
+      <div class="stat">
+        <svg class="ic stat-ic"><use href="#i-star"/></svg>
+        <span class="stat-num" data-k="stars">0</span>
+        <span class="stat-label">获得的 Star</span>
+        <span class="stat-note">原创仓库合计</span>
+      </div>
+      <div class="stat">
+        <svg class="ic stat-ic"><use href="#i-clock"/></svg>
+        <span class="stat-num stat-date" data-k="last_push">2026-12-07</span>
+        <span class="stat-label">最近推送</span>
+        <span class="stat-note" data-k="created">2026-01 加入 GitHub</span>
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h3><svg class="ic"><use href="#i-code"/></svg>语言占比</h3>
+          <span class="muted small">按代码字节 · 不含 fork</span>
+        </div>
+        <div class="lang-bar" id="lang-bar" role="img" aria-label="Python 82.8%，HTML 15.5%，Shell 1.3%，其他 0.4%">
+          <span class="lang-seg l-python" style="width:82.8%"></span><span class="lang-seg l-html" style="width:15.5%"></span><span class="lang-seg l-shell" style="width:1.3%"></span><span class="lang-seg l-other" style="width:0.4%"></span>
+        </div>
+        <ul class="lang-legend" id="lang-legend">
+          <li><i class="l-python"></i>Python <b>82.8%</b></li>
+          <li><i class="l-html"></i>HTML <b>15.5%</b></li>
+          <li><i class="l-shell"></i>Shell <b>1.3%</b></li>
+          <li><i class="l-other"></i>其他 <b>0.4%</b></li>
+        </ul>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h3><svg class="ic"><use href="#i-calendar"/></svg>贡献日历</h3>
+          <span class="muted small" id="contrib-caption">过去一年 79 次贡献</span>
+        </div>
+        <div class="heatmap-scroll">
+          <div class="heatmap" id="heatmap" role="img" aria-label="过去一年的 GitHub 贡献日历">
+            <noscript><p class="muted small">开启 JavaScript 后显示日历；过去一年共 79 次贡献。</p></noscript>
+          </div>
+        </div>
+        <div class="heat-legend" aria-hidden="true"><span class="heat-hint">← 左右滑动查看全年</span><span>少</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>多</span></div>
+      </div>
+    </div>
+
+    <div class="refresh-row reveal">
+      <button class="btn btn-small" type="button" id="refresh-btn"><svg class="ic"><use href="#i-activity"/></svg>从 GitHub 实时刷新</button>
+      <span class="muted small" id="refresh-status">当前显示构建时的静态快照。点击后才会请求 api.github.com；失败时保留快照。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Skills ============ -->
+<section class="section section-alt" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">技能</p>
+      <h2>在项目里真正用到的技术</h2>
+      <p class="sec-desc">只列两个作品代码中实际出现的技术，点开项目即可对照源码。</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-group reveal">
+        <h3><svg class="ic"><use href="#i-terminal"/></svg>后端</h3>
+        <ul class="chips">
+          <li><svg class="ic brand" style="color:#3776AB"><use href="#si-python"/></svg>Python</li>
+          <li><svg class="ic brand" style="color:#009688"><use href="#si-fastapi"/></svg>FastAPI</li>
+          <li><svg class="ic brand" style="color:#E92063"><use href="#si-pydantic"/></svg>Pydantic</li>
+          <li><svg class="ic"><use href="#i-play"/></svg>Uvicorn</li>
+          <li><svg class="ic"><use href="#i-terminal"/></svg>argparse CLI</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><svg class="ic"><use href="#i-sparkles"/></svg>大模型应用</h3>
+        <ul class="chips">
+          <li><svg class="ic brand" style="color:#5786FE"><use href="#si-deepseek"/></svg>DeepSeek API</li>
+          <li><svg class="ic"><use href="#i-scale"/></svg>规则评分引擎</li>
+          <li><svg class="ic"><use href="#i-shield-check"/></svg>JSON 输出校验</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><svg class="ic"><use href="#i-flask-conical"/></svg>测试</h3>
+        <ul class="chips">
+          <li><svg class="ic brand" style="color:#0A9EDC"><use href="#si-pytest"/></svg>pytest</li>
+          <li><svg class="ic"><use href="#i-list-checks"/></svg>unittest</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><svg class="ic"><use href="#i-git-branch"/></svg>工程化</h3>
+        <ul class="chips">
+          <li><svg class="ic brand" style="color:#2088FF"><use href="#si-githubactions"/></svg>GitHub Actions</li>
+          <li><svg class="ic brand" style="color:#6172FF"><use href="#si-docker"/></svg>Docker</li>
+          <li><svg class="ic brand" style="color:#E34F26"><use href="#si-html5"/></svg>HTML / JS</li>
+          <li><svg class="ic"><use href="#i-git-pull-request"/></svg>Git / PR</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Work ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">作品</p>
+      <h2>两个可以自己跑起来的项目</h2>
+      <p class="sec-desc">每个项目都按「解决什么问题 → 怎么实现 → 如何自己跑一下」来写，命令和输出都是实际运行结果。</p>
+    </div>
+
+    <!-- EvalPilot -->
+    <article class="project reveal" id="evalpilot">
+      <div class="project-top">
+        <div class="project-info">
+          <div class="project-tags"><span class="pill pill-blue">主项目</span><span class="pill">FastAPI</span><span class="pill">Pydantic</span><span class="pill">pytest</span></div>
+          <h3 class="project-title">EvalPilot</h3>
+          <p class="project-sub">规则引擎 + DeepSeek 双层回答评测平台（学习型原型）</p>
+          <a class="repo-link" href="https://github.com/2511367897-cpu/evalpilot-deepseek-evaluation" rel="noopener"><svg class="ic"><use href="#si-github"/></svg>evalpilot-deepseek-evaluation<svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <figure class="diagram" aria-label="EvalPilot 评测流程示意">
+          <svg viewBox="0 0 440 200" role="img" aria-labelledby="dg1t">
+            <title id="dg1t">题目与回答先经过透明规则评分，再可选地由 DeepSeek 复核，两套结果对比后由人工确认</title>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+            </defs>
+            <rect x="4" y="74" width="104" height="52" rx="10" class="dg-box"/>
+            <text x="56" y="96" class="dg-t">题目 + 回答</text><text x="56" y="114" class="dg-s">关键点 / 错误模式</text>
+            <rect x="154" y="18" width="126" height="58" rx="10" class="dg-box dg-blue"/>
+            <text x="217" y="42" class="dg-t dg-tb">规则评分</text><text x="217" y="61" class="dg-s">RubricEngine · 0–10</text>
+            <rect x="154" y="124" width="126" height="58" rx="10" class="dg-box dg-dash"/>
+            <text x="217" y="148" class="dg-t">DeepSeek 复核</text><text x="217" y="167" class="dg-s">可选 · 需 API Key</text>
+            <rect x="326" y="74" width="110" height="52" rx="10" class="dg-box"/>
+            <text x="381" y="96" class="dg-t">对比证据</text><text x="381" y="114" class="dg-s">人工确认结论</text>
+            <path d="M108 90 L152 52" class="dg-line" marker-end="url(#arr)"/>
+            <path d="M108 110 L152 148" class="dg-line dg-line-dash" marker-end="url(#arr)"/>
+            <path d="M280 52 L324 90" class="dg-line" marker-end="url(#arr)"/>
+            <path d="M280 148 L324 110" class="dg-line dg-line-dash" marker-end="url(#arr)"/>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="steps">
+        <section class="step">
+          <h4><span class="num">1</span>解决什么问题</h4>
+          <p>只让一个大模型给另一个大模型的回答打分，结果会波动，理由也不透明。EvalPilot 把评测拆成两层：先用透明规则检查关键点、错误模式、回答结构和边界条件，再让 DeepSeek 做独立语义复核，把两套分数和证据并排给人看，由人确认最终结论。</p>
+        </section>
+        <section class="step">
+          <h4><span class="num">2</span>怎么实现</h4>
+          <ul class="points">
+            <li><b>规则引擎</b> <code>app/services/rubric_engine.py</code>：满分 10。缺关键点每个扣 2（最多 4），命中错误模式每个扣 3（最多 6），长回答无结构扣 1，无边界条件信号扣 1；≥8 <code>pass</code>，≥5 <code>partial</code>，其余 <code>fail</code>，每项扣分都写进证据。</li>
+            <li><b>DeepSeek 复核</b> <code>app/services/deepseek_client.py</code>：标准库 <code>urllib</code> 调 Chat Completions，要求 JSON 输出并用 Pydantic 校验；超时、网络错误、缺 Key、非法 JSON 分别给出可读报错，Key 只从环境变量读取。</li>
+            <li><b>接口</b>（FastAPI）：<code>/evaluate</code>、<code>/ai-evaluate</code>、<code>/batch-evaluate</code>、<code>/ai-status</code>、<code>/health</code>，附带本地网页。</li>
+            <li><b>测试</b>：pytest 覆盖规则评分、逻辑错误、离线演示和 JSON 清理，不调用真实 API；GitHub Actions 跑 CI。</li>
+          </ul>
+        </section>
+        <section class="step">
+          <h4><span class="num">3</span>如何自己跑一下</h4>
+          <p>不需要 API Key，也不联网：用仓库自带的规则引擎给 3 条“判断质数”回答打分，并和人工标注对照。</p>
+          <div class="code">
+            <div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>终端</span><button class="copy" type="button" data-copy="cmd-eval"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button></div>
+<pre id="cmd-eval"><code>git clone https://github.com/2511367897-cpu/evalpilot-deepseek-evaluation.git
+cd evalpilot-deepseek-evaluation
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python -m app.offline_demo</code></pre>
+          </div>
+          <p class="pending-note"><svg class="ic"><use href="#i-git-pull-request"/></svg><span><code>app.offline_demo</code> 在 PR #2 中，合并到 main 之前请先 <code>git checkout offline-demo</code>。</span></p>
+          <details class="output" open>
+            <summary><svg class="ic"><use href="#i-check"/></svg><span class="sum-text">实际输出 · <b>规则评分，未调用 DeepSeek</b></span></summary>
+<pre><code>EvalPilot 离线演示
+模式：规则评分（RubricEngine），未调用 DeepSeek，无需 API Key
+样例文件：evaluation_cases.jsonl
+
+[prime_001] 规则分 10/10  等级 pass
+  人工标注：pass（一致）
+  错误类型：无
+  - 覆盖关键点：大于 1
+  - 覆盖关键点：sqrt
+  - 覆盖关键点：false
+  - 覆盖关键点：true
+
+[prime_002] 规则分 0/10  等级 fail
+  人工标注：fail（一致）
+  错误类型：incomplete_answer, logic_error, missing_edge_case
+  - 缺失关键点：大于 1, sqrt, false, true，扣 4 分。
+  - 命中错误模式：1 也是质数, 奇数就是质数，扣 6 分。
+  - 未明显体现边界条件意识，扣 1 分。
+
+[prime_003] 规则分 10/10  等级 pass
+  人工标注：partial（不一致，需人工复核）
+  错误类型：无
+  - 覆盖关键点：小于 2
+  - 覆盖关键点：质数
+
+汇总：3 条，平均规则分 6.67，规则通过率 0.67
+与人工标注一致：2/3
+不一致样例：prime_003
+说明：以上均为关键词与错误模式规则的打分，不代表 DeepSeek 或其他大模型的判断。</code></pre>
+          </details>
+          <p class="callout"><b>为什么保留这条不一致：</b><code>prime_003</code> 只遍历到 n-1、没有 sqrt 优化，人工标为 partial；但它命中了全部必需关键词，规则就给了满分。这正是只靠关键词规则的局限，也是项目要叠加语义复核和人工确认的原因。</p>
+          <div class="test-row">
+            <span class="test-badge"><svg class="ic"><use href="#i-flask-conical"/></svg><code>python -m pytest -q tests</code></span>
+            <span class="test-result"><svg class="ic"><use href="#i-check"/></svg>10 passed</span>
+          </div>
+        </section>
+      </div>
+      <p class="limits"><b>项目边界</b>学习型原型，不是完整的商业 LLM-as-a-Judge 系统；规则库和样例规模很小；DeepSeek 结果可能波动，关键结论需要人工复核；没有用户系统、数据库和公网部署。</p>
+    </article>
+
+    <!-- CSV Quality Inspector -->
+    <article class="project reveal" id="csv-inspector">
+      <div class="project-top">
+        <div class="project-info">
+          <div class="project-tags"><span class="pill">第二项目</span><span class="pill">标准库</span><span class="pill">unittest</span></div>
+          <h3 class="project-title">CSV Quality Inspector</h3>
+          <p class="project-sub">零依赖的 CSV 数据质量检查命令行工具</p>
+          <a class="repo-link" href="https://github.com/2511367897-cpu/csv-quality-inspector" rel="noopener"><svg class="ic"><use href="#si-github"/></svg>csv-quality-inspector<svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <figure class="csv-fig" aria-label="仓库示例 CSV 中被检查出的问题">
+          <table class="csv-table">
+            <caption>examples/sample_input.csv</caption>
+            <thead><tr><th>#</th><th>id</th><th>name</th><th>city</th></tr></thead>
+            <tbody>
+              <tr><td>2</td><td>1</td><td>Ada</td><td>Beijing</td></tr>
+              <tr><td>3</td><td>2</td><td>Bo</td><td class="bad" title="空值">空</td></tr>
+              <tr class="dup"><td>4</td><td>1</td><td>Ada</td><td>Beijing</td></tr>
+              <tr class="broken"><td>5</td><td>3</td><td>Cai</td><td class="miss" title="缺列">—</td></tr>
+            </tbody>
+          </table>
+          <figcaption><span><i class="k k-bad"></i>空值</span><span><i class="k k-dup"></i>重复行</span><span><i class="k k-broken"></i>列数不符</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="steps">
+        <section class="step">
+          <h4><span class="num">1</span>解决什么问题</h4>
+          <p>拿到一份 CSV 时，先快速知道它有没有空值、重复行、主键重复和列数对不上的坏行，并定位到具体行号。工具只读不写，不会修改原文件。</p>
+        </section>
+        <section class="step">
+          <h4><span class="num">2</span>怎么实现</h4>
+          <ul class="points">
+            <li><b>零依赖</b>：单文件 <code>check_csv.py</code>，只用标准库 <code>csv</code>、<code>argparse</code>。</li>
+            <li><b>编码判断</b>：先按 UTF-8（含 BOM）严格解码，失败再试 GB18030 并要求无损往返；含异常控制字符时直接报错退出。</li>
+            <li><b>检查项</b>：每列空字符串数、完全重复的行、第一列重复值、列数与表头不一致的坏行；行号按文件实际行号（表头为第 1 行），每项最多列 10 个。</li>
+            <li><b>测试</b>：10 个 unittest 用例，通过子进程真实运行脚本，覆盖空行、500 行数据、缺失值、重复、坏行和 GB18030。</li>
+          </ul>
+        </section>
+        <section class="step">
+          <h4><span class="num">3</span>如何自己跑一下</h4>
+          <p>只需要 Python 3，不用装任何包。</p>
+          <div class="code">
+            <div class="code-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>终端</span><button class="copy" type="button" data-copy="cmd-csv"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button></div>
+<pre id="cmd-csv"><code>git clone https://github.com/2511367897-cpu/csv-quality-inspector.git
+cd csv-quality-inspector
+python3 check_csv.py examples/sample_input.csv</code></pre>
+          </div>
+          <details class="output" open>
+            <summary><svg class="ic"><use href="#i-check"/></svg><span class="sum-text">实际输出</span></summary>
+<pre><code>总行数（不含表头）：4
+列数：3
+每列缺失值数量（仅统计空字符串）：
+  第 1 列 id：0
+  第 2 列 name：0
+  第 3 列 city：1
+完全重复的行数：1；行号：4
+第一列重复值个数（不同的值）：1；重复行号：4
+列数与表头不一致的坏行数：1；行号：5
+行号从文件第一行表头开始计数，每项最多显示 10 个行号。</code></pre>
+          </details>
+          <div class="test-row">
+            <span class="test-badge"><svg class="ic"><use href="#i-flask-conical"/></svg><code>python3 -m unittest discover -s tests</code></span>
+            <span class="test-result"><svg class="ic"><use href="#i-check"/></svg>Ran 10 tests · OK</span>
+          </div>
+        </section>
+      </div>
+      <p class="limits"><b>项目边界</b>只做检查，不做清洗、不生成新的 CSV；不支持规则配置和图形界面；不校验日期或数字格式；编码判断并非万能。</p>
+    </article>
+
+    <div class="more reveal">
+      <h3 class="more-title">其他公开仓库</h3>
+      <ul class="repo-list" id="repo-list">
+        <li><a href="https://github.com/2511367897-cpu/jdmatch-deepseek-resume-analyzer" rel="noopener"><span class="rl-name"><svg class="ic"><use href="#i-book-open"/></svg>jdmatch-deepseek-resume-analyzer</span><span class="rl-desc">规则匹配与 DeepSeek 双模式简历岗位分析工具</span><span class="rl-meta">Python · GitHub 仓库简介</span></a></li>
+        <li><a href="https://github.com/2511367897-cpu/rubrics-submission" rel="noopener"><span class="rl-name"><svg class="ic"><use href="#i-book-open"/></svg>rubrics-submission</span><span class="rl-desc">GitHub 上暂无简介</span><span class="rl-meta">—</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-name"><span class="mono-badge">NL</span>Ning Li</p>
+      <p class="muted small">页面中的命令输出均为实际运行结果；GitHub 数据见上方“数据截至”日期。</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/2511367897-cpu" rel="noopener"><svg class="ic"><use href="#si-github"/></svg>GitHub</a>
+      <a href="CREDITS.md">开源资源致谢</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="data/github-stats.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
